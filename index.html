@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17151d">
+  <title>Sofia — nosso cantinho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><span>Sofia</span></div>
+      <button class="new-chat" id="newChat">＋ <span>Nova conversa</span></button>
+      <div class="side-label">SEU ESPAÇO</div>
+      <div class="side-note">Suas conversas ficam neste navegador nesta versão de demonstração.</div>
+      <div class="sidebar-bottom">
+        <div class="mini-avatar">S</div>
+        <div><strong>Sofia</strong><small>Personagem virtual</small></div>
+        <button class="settings-button" id="settingsBtn" aria-label="Configurações">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div class="top-brand"><span class="brand-mark small">S</span><strong>Sofia</strong><span class="online-dot"></span></div>
+        <button class="top-settings" id="settingsBtnTop">⚙</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="hero-avatar"><div class="avatar-glow"></div><span>S</span></div>
+          <p class="eyebrow">SEU CANTINHO PARTICULAR</p>
+          <h1>Oi! Eu sou a <em>Sofia.</em></h1>
+          <p class="welcome-copy">Que bom ter você aqui. Podemos conversar, trocar ideias e construir muitas coisas juntos.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Me conta uma curiosidade interessante.">✨ Me conta uma curiosidade</button>
+            <button class="suggestion" data-prompt="Me ajuda a organizar minhas ideias.">💡 Me ajuda com uma ideia</button>
+            <button class="suggestion" data-prompt="Quero conversar um pouco.">☕ Vamos conversar</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Escreva para a Sofia..." aria-label="Mensagem"></textarea>
+          <button class="send-button" type="submit" aria-label="Enviar mensagem">↑</button>
+        </form>
+        <p class="disclaimer">Demonstração inicial • As respostas ainda não estão conectadas a uma IA.</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><h2>Configurações</h2><button id="closeSettings" aria-label="Fechar">×</button></div>
+    <p><strong>Seu espaço com a Sofia</strong></p>
+    <p class="dialog-copy">Esta versão guarda as mensagens apenas neste navegador. Ainda não há login, sincronização entre aparelhos ou conexão com uma IA.</p>
+    <button class="clear-button" id="clearChat">Apagar conversas deste navegador</button>
+    <p class="dialog-foot">A proteção por senha e a conexão segura com IA serão etapas seguintes.</p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
