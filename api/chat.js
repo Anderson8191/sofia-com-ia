@@ -4,10 +4,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Método não permitido." });
   }
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return res.status(500).json({
-      error: "A chave GROQ_API_KEY não está configurada na Vercel."
+      error: "A chave OPENAI_API_KEY não está configurada na Vercel."
     });
   }
 
@@ -29,14 +29,14 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Escreva uma mensagem para a Sofia." });
     }
 
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: "openai/gpt-oss-120b",
+        model: "gpt-4o-mini",
         messages: [
           {
             role: "system",
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
 
     const data = await response.json();
     if (!response.ok) {
-      console.error("Groq API error:", data);
+      console.error("OpenAI API error:", data);
       return res.status(response.status >= 500 ? 502 : 400).json({
         error: data?.error?.message || "Não foi possível obter uma resposta da IA."
       });
